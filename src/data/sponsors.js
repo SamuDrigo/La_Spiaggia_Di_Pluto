@@ -8,7 +8,7 @@ export const SPONSORS = [
     id: "formvet",
     name: "Formevet",
     logo: formvetLogo,
-    href: "https://www.formevet.it",
+    href: "https://www.formevet.com/",
   },
   {
     id: "farmina",
@@ -20,7 +20,7 @@ export const SPONSORS = [
     id: "lio-factory",
     name: "Lio Factory",
     logo: lioFactoryLogo,
-    href: "https://liofactory.it",
+    href: "https://www.lio-occhiali.it/",
   },
   {
     id: "innovet",
