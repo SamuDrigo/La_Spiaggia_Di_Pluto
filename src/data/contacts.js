@@ -51,12 +51,12 @@ export const BEACH_CONTACTS = [
     id: "contact-5",
     name: "Bemba Beach",
     location: "Ceriale (SV)",
-    address: "Indirizzo da aggiornare",
+    address: "Lungomare Generale, 17023 Ceriale SV",
     hours: [
-      { period: "Maggio e settembre", schedule: "Da aggiornare" },
-      { period: "Giugno, luglio e agosto", schedule: "Da aggiornare" },
+      { period: "Maggio e settembre", schedule: "9:00 – 18:00" },
+      { period: "Giugno, luglio e agosto", schedule: "08:30 – 19:00" },
     ],
-    phoneDisplay: "Da aggiornare",
-    phoneHref: null,
+    phoneDisplay: "393 270 2011",
+    phoneHref: "tel:+393932702011",
   },
 ];
