@@ -1,0 +1,31 @@
+import formvetLogo from "../images/formvet_logo.png";
+import farminaLogo from "../images/farmina_logo.png";
+import lioFactoryLogo from "../images/lio_factory.png";
+import innovetLogo from "../images/innovet_logo.png";
+
+export const SPONSORS = [
+  {
+    id: "formvet",
+    name: "Formevet",
+    logo: formvetLogo,
+    href: "https://www.formevet.it",
+  },
+  {
+    id: "farmina",
+    name: "Farmina Pet Foods",
+    logo: farminaLogo,
+    href: "https://www.farmina.com",
+  },
+  {
+    id: "lio-factory",
+    name: "Lio Factory",
+    logo: lioFactoryLogo,
+    href: "https://liofactory.it",
+  },
+  {
+    id: "innovet",
+    name: "Innovet",
+    logo: innovetLogo,
+    href: "https://www.innovet.it",
+  },
+];
