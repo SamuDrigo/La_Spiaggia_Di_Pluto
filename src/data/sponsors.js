@@ -1,6 +1,6 @@
 import formvetLogo from "../images/formvet_logo.png";
 import farminaLogo from "../images/farmina_logo.png";
-import lioFactoryLogo from "../images/lio_factory.png";
+import lioFactoryLogo from "../images/lio_factory_logo.png";
 import innovetLogo from "../images/innovet_logo.png";
 
 export const SPONSORS = [
