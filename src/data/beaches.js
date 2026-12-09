@@ -8,7 +8,7 @@ export const BEACHES = [
     description:
       "Da anni la spiaggia per cani più grande d'Italia, vieni a vedere con i tuoi occhi e il tuo amico a quattro zampe.",
     image: beachImg,
-    href: "#beach-1",
+    href: "/spiagge/bibione",
   },
   {
     id: "beach-2",
@@ -17,7 +17,7 @@ export const BEACHES = [
     description:
       "Una spiaggia per cani più giovane di quella di Bibione, ma con il plus di un chiosco e di ampi spazi.",
     image: beachImg,
-    href: "#beach-2",
+    href: "/spiagge/monfalcone",
   },
   {
     id: "beach-3",
@@ -26,7 +26,7 @@ export const BEACHES = [
     description:
       "Una splendida spiaggia sulla riviera ligure che unisce mare e relax, per noi e per i cani.",
     image: beachImg,
-    href: "#beach-3",
+    href: "/spiagge/ceriale",
   },
   {
     id: "beach-4",
@@ -35,7 +35,7 @@ export const BEACHES = [
     description:
       "Una nuova spiaggia sulla riviera ligure vieni a fare un tuffo con il tuo amico a quattro zampe.",
     image: beachImg,
-    href: "#beach-4",
+    href: "/spiagge/savona",
   },
   {
     id: "beach-5",
@@ -44,6 +44,6 @@ export const BEACHES = [
     description:
       "La nostra nuovissima spiaggia, con mare cristallino e sabbia d'orata, c'è di meglio?",
     image: beachImg,
-    href: "#beach-5",
+    href: "/spiagge/ceriale-bemba",
   },
 ];

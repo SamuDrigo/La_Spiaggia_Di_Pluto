@@ -3,7 +3,7 @@ export const BEACH_CONTACTS = [
     id: "contact-1",
     name: "La Spiaggia di Pluto",
     location: "Bibione (VE)",
-    address: "Via Procione, 30020 Bibione VE",
+    address: "Via Procione, 30028 Bibione VE",
     hours: [
       { period: "Maggio e settembre", schedule: "09:00 – 18:00" },
       { period: "Giugno, luglio e agosto", schedule: "08:30 – 19:00" },
