@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import "./App.css";
+import "./Pages.css";
+
 import Navbar from "./components/Navbar";
 import HeroBanner from "./components/HeroBanner";
 import BeachCard from "./components/UI/BeachCard";
@@ -10,9 +13,11 @@ import RulesSection from "./components/RulesSection";
 import SponsorsSection from "./components/SponsorsSection";
 import Footer from "./components/Footer";
 
+import BibioneBeach from "./pages/BibioneBeach";
+
 import { BEACHES } from "./data/beaches";
 
-function App() {
+function HomePage() {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -49,6 +54,7 @@ function App() {
                 description={beach.description}
                 image={beach.image}
                 href={beach.href}
+                targhet={beach.href && beach.href !== "#" ? "_blank" : undefined}
               />
             ))}
           </div>
@@ -62,6 +68,17 @@ function App() {
 
       <Footer />
     </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/spiagge/bibione" element={<BibioneBeach />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

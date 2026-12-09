@@ -5,6 +5,7 @@ export default function BeachCard({
   image,
   imageAlt,
   href = "#",
+  target,
   ctaLabel = "Scopri di più",
   onSelect,
   className = "",
@@ -34,7 +35,13 @@ export default function BeachCard({
         </div>
         <p className="beach-card__description">{description}</p>
 
-        <a href={href} className="beach-card__cta" onClick={handleClick}>
+        <a
+          href={href}
+          target={target}
+          rel={target === "_blank" ? "noopener noreferrer" : undefined}
+          className="beach-card__cta"
+          onClick={handleClick}
+        >
           {ctaLabel}
         </a>
       </div>

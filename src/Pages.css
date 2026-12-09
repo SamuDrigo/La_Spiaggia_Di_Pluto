@@ -1,0 +1,490 @@
+/* -------------------- BEACH PAGES STYLES -------------------- */
+/* -------------------- BeachDetailTemplate Styles -------------------- */
+.beach-detail {
+  background-color: var(--color-bg);
+  min-height: 100vh;
+}
+
+.beach-detail__container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Hero */
+.beach-detail__hero {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+}
+
+.beach-detail__hero-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(16, 42, 67, 0.85) 0%,
+    rgba(16, 42, 67, 0.45) 60%,
+    rgba(16, 42, 67, 0.35) 100%
+  );
+  padding: 6.5rem 0 3.5rem;
+}
+
+.beach-detail__back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.beach-detail__back:hover {
+  text-decoration: underline;
+}
+
+.beach-detail__eyebrow {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-accent);
+  margin-bottom: 0.4rem;
+}
+
+.beach-detail__title {
+  margin: 0 0 0.75rem;
+  font-size: 2.25rem;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.beach-detail__subtitle {
+  margin: 0;
+  max-width: 680px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Corpo pagina */
+.beach-detail__body {
+  padding-top: 2.5rem;
+  padding-bottom: 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+}
+
+.beach-detail__section h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.6rem;
+  color: var(--color-heading);
+}
+
+/* Numeri chiave */
+.beach-detail__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.beach-detail__stat-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(16, 42, 67, 0.04);
+}
+
+.beach-detail__stat-value {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  line-height: 1.2;
+}
+
+.beach-detail__stat-label {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+/* Descrizione + Punti di forza */
+.beach-detail__overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.beach-detail__description h2 {
+  margin: 0 0 0.9rem;
+  font-size: 1.6rem;
+  color: var(--color-heading);
+}
+
+.beach-detail__description p {
+  margin: 0 0 0.9rem;
+  color: var(--color-text);
+  line-height: 1.65;
+}
+
+.beach-detail__description p:last-child {
+  margin-bottom: 0;
+}
+
+.beach-detail__highlights {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent);
+  border-radius: 14px;
+  padding: 1.35rem;
+}
+
+.beach-detail__highlights h3 {
+  margin: 0 0 0.85rem;
+  font-size: 1.1rem;
+  color: var(--color-heading);
+}
+
+.beach-detail__highlights ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  color: var(--color-text);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+/* Tariffe */
+.beach-pricing-notes {
+  margin-bottom: 1.5rem;
+  padding: 0.9rem 1.2rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent);
+  border-radius: 10px;
+}
+
+.beach-pricing-notes p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.beach-pricing-notes p + p {
+  margin-top: 0.4rem;
+}
+
+.beach-pricing-grid,
+.beach-pricing-special-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.beach-pricing-special-list {
+  margin-top: 1.5rem;
+}
+
+.beach-pricing-special-list .beach-pricing-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.beach-pricing-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 14px rgba(16, 42, 67, 0.04);
+}
+
+.beach-pricing-card__title {
+  margin: 0 0 1.1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 1.25rem;
+  color: var(--color-accent);
+}
+
+.beach-pricing-card__blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.beach-pricing-block__name {
+  margin: 0 0 0.5rem;
+  font-size: 0.98rem;
+  color: var(--color-heading);
+}
+
+.beach-pricing-rates {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.beach-pricing-rates li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+.beach-pricing-rates strong {
+  color: var(--color-heading);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.beach-pricing-card__extras {
+  margin-bottom: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.beach-pricing-card__cta {
+  align-self: center;
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  padding: 0.65rem 1.75rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.beach-pricing-card__cta:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-1px);
+}
+
+/* Supplementi */
+.beach-supplements-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+}
+
+.beach-supplement-item {
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.beach-supplement-item__title {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--color-accent);
+  text-align: left;
+}
+
+.beach-supplement-item__note {
+  margin: 0 0 0.25rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+  text-align: left;
+}
+
+/* Contatti */
+.beach-detail__contacts-box {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+
+.beach-detail__contact-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-accent);
+  margin-bottom: 0.35rem;
+}
+
+.beach-detail__contacts-box p {
+  margin: 0 0 0.3rem;
+  font-size: 0.92rem;
+  color: var(--color-text);
+}
+
+.beach-detail__contacts-box p:last-child {
+  margin-bottom: 0;
+}
+
+.beach-detail__phone {
+  color: var(--color-heading);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.beach-detail__phone:hover {
+  color: var(--color-accent);
+}
+
+/* Accordion */
+.beach-detail__accordions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.beach-accordion {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.beach-accordion__trigger {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.15rem 1.35rem;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-heading);
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+
+.beach-accordion__trigger:hover {
+  background-color: var(--color-surface-alt);
+}
+
+.beach-accordion__icon {
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.beach-accordion__panel {
+  padding: 0 1.35rem 1.35rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.beach-accordion__intro {
+  margin: 1rem 0 0.5rem;
+  font-size: 0.92rem;
+  color: var(--color-text);
+}
+
+.beach-detail__services-list {
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1.5rem;
+  color: var(--color-text);
+  font-size: 0.92rem;
+}
+
+.rules-list--compact {
+  margin-top: 1rem;
+}
+
+/* -------------------- Responsive -------------------- */
+@media (max-width: 900px) {
+  .beach-detail__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .beach-detail__overview,
+  .beach-pricing-grid,
+  .beach-pricing-special-list,
+  .beach-detail__contacts-box {
+    grid-template-columns: 1fr;
+  }
+
+  .beach-supplements-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Conventions hotels */
+.beach-conventions-list {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.beach-convention-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.25rem 1.1rem;
+}
+
+.beach-convention-item__title {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--color-heading);
+}
+
+.beach-convention-item__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.beach-convention-item__link:hover {
+  background-color: var(--color-accent-hover);
+}
+
+@media (max-width: 600px) {
+  .beach-detail__hero-overlay {
+    padding: 5.5rem 0 2.5rem;
+  }
+
+  .beach-detail__title {
+    font-size: 1.75rem;
+  }
+
+  .beach-supplements-grid,
+  .beach-detail__services-list {
+    grid-template-columns: 1fr;
+  }
+}
