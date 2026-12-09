@@ -28,18 +28,9 @@ export default function BeachDetailTemplate({ beach }) {
 
   const rulesSource = beach.rulesData || BEACH_RULES;
   const pricingSections = beach.pricing?.sections || [];
-  const specialIds = [
-    "igloo",
-    "seasonal-comfort",
-    "fenced-areas",
-    "supplements",
-  ];
-
-  const mainSections = pricingSections.filter(
-    (s) => !specialIds.includes(s.id),
-  );
-  const specialSections = pricingSections.filter((s) =>
-    specialIds.includes(s.id),
+  const gridSections = pricingSections.filter((s) => s.id !== "supplements");
+  const supplementSections = pricingSections.filter(
+    (s) => s.id === "supplements",
   );
 
   return (
@@ -108,18 +99,20 @@ export default function BeachDetailTemplate({ beach }) {
               </div>
             )}
 
-            {mainSections.length > 0 && (
+            {gridSections.length > 0 && (
               <div className="beach-pricing-grid">
-                {mainSections.map((group) => (
+                {gridSections.map((group) => (
                   <article key={group.id} className="beach-pricing-card">
                     <h3 className="beach-pricing-card__title">{group.title}</h3>
 
                     <div className="beach-pricing-card__blocks">
                       {group.packages.map((pkg) => (
                         <div key={pkg.name} className="beach-pricing-block">
-                          <h4 className="beach-pricing-block__name">
-                            {pkg.name}
-                          </h4>
+                          {group.packages.length > 1 && (
+                            <h4 className="beach-pricing-block__name">
+                              {pkg.name}
+                            </h4>
+                          )}
                           <ul className="beach-pricing-rates">
                             {pkg.rates.map((rate) => (
                               <li key={rate.label}>
@@ -165,69 +158,41 @@ export default function BeachDetailTemplate({ beach }) {
               </div>
             )}
 
-            {specialSections.length > 0 && (
-              <div className="beach-pricing-special-list">
-                {specialSections.map((group) => (
-                  <article key={group.id} className="beach-pricing-card">
-                    <h3 className="beach-pricing-card__title">{group.title}</h3>
-
-                    {group.id === "supplements" ? (
-                      <div className="beach-supplements-grid">
-                        {group.packages.map((pkg) => (
-                          <div key={pkg.name} className="beach-supplement-item">
-                            <h4 className="beach-supplement-item__title">
-                              {pkg.name}
-                            </h4>
-                            {pkg.note && (
-                              <p className="beach-supplement-item__note">
-                                {renderFormattedText(pkg.note)}
-                              </p>
-                            )}
-                            <ul className="beach-pricing-rates">
-                              {pkg.rates.map((rate) => (
-                                <li key={rate.label}>
-                                  <span>{renderFormattedText(rate.label)}</span>
-                                  <strong>{rate.value}</strong>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
+            {supplementSections.map((group) => (
+              <article
+                key={group.id}
+                className="beach-pricing-card beach-pricing-card--supplements"
+              >
+                <h3 className="beach-pricing-card__title">{group.title}</h3>
+                <div className="beach-supplements-grid">
+                  {group.packages.map((pkg) => (
+                    <div key={pkg.name} className="beach-supplement-item">
+                      <h4 className="beach-supplement-item__title">
+                        {pkg.name}
+                      </h4>
+                      {pkg.note && (
+                        <p className="beach-supplement-item__note">
+                          {renderFormattedText(pkg.note)}
+                        </p>
+                      )}
+                      <ul className="beach-pricing-rates">
+                        {pkg.rates.map((rate) => (
+                          <li key={rate.label}>
+                            <span>{renderFormattedText(rate.label)}</span>
+                            <strong>{rate.value}</strong>
+                          </li>
                         ))}
-                      </div>
-                    ) : (
-                      <div className="beach-pricing-card__blocks">
-                        {group.packages.map((pkg) => (
-                          <div key={pkg.name} className="beach-pricing-block">
-                            {group.packages.length > 1 && (
-                              <h4 className="beach-pricing-block__name">
-                                {pkg.name}
-                              </h4>
-                            )}
-                            <ul className="beach-pricing-rates">
-                              {pkg.rates.map((rate) => (
-                                <li key={rate.label}>
-                                  <span>{renderFormattedText(rate.label)}</span>
-                                  <strong>{rate.value}</strong>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    {group.ctaHref && (
-                      <a
-                        href={group.ctaHref}
-                        className="beach-pricing-card__cta"
-                      >
-                        {group.ctaLabel || "Prenota"}
-                      </a>
-                    )}
-                  </article>
-                ))}
-              </div>
-            )}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+                {group.ctaHref && (
+                  <a href={group.ctaHref} className="beach-pricing-card__cta">
+                    {group.ctaLabel || "Prenota"}
+                  </a>
+                )}
+              </article>
+            ))}
           </section>
         )}
 
@@ -258,6 +223,22 @@ export default function BeachDetailTemplate({ beach }) {
                     {beach.contacts.phoneDisplay}
                   </a>
                 </p>
+
+                {beach.contacts.restaurantPhoneDisplay && (
+                  <p className="beach-detail__subcontact">
+                    Ristorante convenzionato
+                    {beach.contacts.restaurantName
+                      ? ` (${beach.contacts.restaurantName})`
+                      : ""}
+                    :{" "}
+                    <a
+                      href={beach.contacts.restaurantPhoneHref}
+                      className="beach-detail__phone"
+                    >
+                      {beach.contacts.restaurantPhoneDisplay}
+                    </a>
+                  </p>
+                )}
               </div>
             </div>
           </section>
@@ -326,7 +307,8 @@ export default function BeachDetailTemplate({ beach }) {
                 </div>
               )}
             </div>
-          {beach.conventions?.items?.length > 0 && (
+
+            {beach.conventions?.items?.length > 0 && (
               <div className="beach-accordion">
                 <button
                   type="button"
@@ -356,6 +338,95 @@ export default function BeachDetailTemplate({ beach }) {
                             Apri file
                           </a>
                         </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+            
+            {/* Accommodations */}
+            {beach.accommodations?.items?.length > 0 && (
+              <div className="beach-accordion">
+                <button
+                  type="button"
+                  className="beach-accordion__trigger"
+                  aria-expanded={openAccordion === "accommodations"}
+                  onClick={() => toggleAccordion("accommodations")}
+                >
+                  <span>{beach.accommodations.title}</span>
+                  <span className="beach-accordion__icon">
+                    {openAccordion === "accommodations" ? "−" : "+"}
+                  </span>
+                </button>
+                {openAccordion === "accommodations" && (
+                  <div className="beach-accordion__panel">
+                    <div className="beach-accommodations-grid">
+                      {beach.accommodations.items.map((place) => (
+                        <article
+                          key={place.id}
+                          className="beach-accommodation-card"
+                        >
+                          <h4 className="beach-accommodation-card__title">
+                            {place.name}
+                          </h4>
+
+                          {place.intro && (
+                            <p className="beach-accommodation-card__intro">
+                              {renderFormattedText(place.intro)}
+                            </p>
+                          )}
+
+                          {place.offers?.length > 0 && (
+                            <div className="beach-accommodation-card__block">
+                              <ul className="beach-accommodation-card__list">
+                                {place.offers.map((offer, idx) => (
+                                  <li key={idx}>
+                                    {renderFormattedText(offer)}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+
+                          {place.address && (
+                            <p className="beach-accommodation-card__address">
+                              {place.address}
+                            </p>
+                          )}
+
+                          {place.contacts?.length > 0 && (
+                            <div className="beach-accommodation-card__block">
+                              <span className="beach-accommodation-card__label">
+                                Contatti:
+                              </span>
+                              <ul className="beach-accommodation-card__contacts">
+                                {place.contacts.map((c, idx) => (
+                                  <li key={idx}>
+                                    {c.label}:{" "}
+                                    {c.phoneHref ? (
+                                      <a
+                                        href={c.phoneHref}
+                                        className="beach-detail__phone"
+                                      >
+                                        {c.phoneDisplay}
+                                      </a>
+                                    ) : c.email ? (
+                                      <a
+                                        href={`mailto:${c.email}`}
+                                        className="beach-detail__link"
+                                      >
+                                        {c.email}
+                                      </a>
+                                    ) : (
+                                      <strong>{c.phoneDisplay}</strong>
+                                    )}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                        </article>
                       ))}
                     </div>
                   </div>

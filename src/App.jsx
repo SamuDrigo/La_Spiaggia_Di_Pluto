@@ -14,6 +14,8 @@ import SponsorsSection from "./components/SponsorsSection";
 import Footer from "./components/Footer";
 
 import BibioneBeach from "./pages/BibioneBeach";
+import MonfalconeBeach from "./pages/MonfalconeBeach";
+import CerialeBeach from "./pages/CerialeBeach";
 
 import { BEACHES } from "./data/beaches";
 
@@ -77,6 +79,8 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/spiagge/bibione" element={<BibioneBeach />} />
+        <Route path="/spiagge/monfalcone" element={<MonfalconeBeach />} />
+        <Route path="/spiagge/ceriale" element={<CerialeBeach />} />
       </Routes>
     </BrowserRouter>
   );

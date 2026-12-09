@@ -183,19 +183,10 @@
   margin-top: 0.4rem;
 }
 
-.beach-pricing-grid,
-.beach-pricing-special-list {
+.beach-pricing-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
-}
-
-.beach-pricing-special-list {
-  margin-top: 1.5rem;
-}
-
-.beach-pricing-special-list .beach-pricing-card:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
 }
 
 .beach-pricing-card {
@@ -206,6 +197,10 @@
   border-radius: 14px;
   padding: 1.5rem;
   box-shadow: 0 4px 14px rgba(16, 42, 67, 0.04);
+}
+
+.beach-pricing-card--supplements {
+  margin-top: 1.5rem;
 }
 
 .beach-pricing-card__title {
@@ -287,25 +282,28 @@
 .beach-supplements-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 1.5rem;
+  gap: 1.25rem 2rem;
 }
 
 .beach-supplement-item {
+  display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.35rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px dashed var(--color-border);
 }
 
 .beach-supplement-item__title {
   margin: 0;
   font-size: 0.98rem;
-  color: var(--color-accent);
+  color: var(--color-heading);
   text-align: left;
 }
 
 .beach-supplement-item__note {
-  margin: 0 0 0.25rem;
+  margin: 0 0 0.15rem;
   font-size: 0.8rem;
-  line-height: 1.4;
+  line-height: 1.35;
   color: var(--color-text-muted);
   text-align: left;
 }
@@ -349,6 +347,14 @@
 
 .beach-detail__phone:hover {
   color: var(--color-accent);
+}
+
+.beach-detail__subcontact {
+  margin-top: 0.55rem !important;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--color-border);
+  font-size: 0.86rem !important;
+  color: var(--color-text-muted) !important;
 }
 
 /* Accordion */
@@ -417,24 +423,6 @@
   margin-top: 1rem;
 }
 
-/* -------------------- Responsive -------------------- */
-@media (max-width: 900px) {
-  .beach-detail__stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .beach-detail__overview,
-  .beach-pricing-grid,
-  .beach-pricing-special-list,
-  .beach-detail__contacts-box {
-    grid-template-columns: 1fr;
-  }
-
-  .beach-supplements-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* Conventions hotels */
 .beach-conventions-list {
   margin-top: 1rem;
@@ -447,7 +435,12 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.25rem 1.1rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 0.85rem 1.1rem;
 }
 
 .beach-convention-item__title {
@@ -474,6 +467,96 @@
   background-color: var(--color-accent-hover);
 }
 
+/* Accommodations */
+.beach-accommodations-grid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.beach-accommodation-card {
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.beach-accommodation-card__title {
+  margin: 0;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 1rem;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.beach-accommodation-card__block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.beach-accommodation-card__label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-heading);
+}
+
+.beach-accommodation-card__list,
+.beach-accommodation-card__contacts {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.beach-accommodation-card__address {
+  margin: auto 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--color-border);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.beach-detail__link {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.beach-detail__link:hover {
+  text-decoration: underline;
+}
+
+/* -------------------- Responsive -------------------- */
+@media (max-width: 900px) {
+  .beach-detail__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .beach-detail__overview,
+  .beach-pricing-grid,
+  .beach-detail__contacts-box {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .beach-supplements-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 600px) {
   .beach-detail__hero-overlay {
     padding: 5.5rem 0 2.5rem;
@@ -483,8 +566,13 @@
     font-size: 1.75rem;
   }
 
-  .beach-supplements-grid,
   .beach-detail__services-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .beach-accommodations-grid {
     grid-template-columns: 1fr;
   }
 }
