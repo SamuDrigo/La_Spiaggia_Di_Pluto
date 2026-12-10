@@ -67,7 +67,7 @@
   color: rgba(255, 255, 255, 0.92);
 }
 
-/* Corpo pagina */
+/* Body */
 .beach-detail__body {
   padding-top: 2.5rem;
   padding-bottom: 4rem;
@@ -82,7 +82,7 @@
   color: var(--color-heading);
 }
 
-/* Numeri chiave */
+/* Detail stats */
 .beach-detail__stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(140px, 1fr));
@@ -113,7 +113,7 @@
   color: var(--color-text-muted);
 }
 
-/* Descrizione + Punti di forza */
+/* Overview */
 .beach-detail__overview {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(260px, 1fr);
@@ -162,7 +162,7 @@
   line-height: 1.5;
 }
 
-/* Tariffe */
+/* Pricing */
 .beach-pricing-notes {
   margin-bottom: 1.5rem;
   padding: 0.9rem 1.2rem;
@@ -278,7 +278,7 @@
   transform: translateY(-1px);
 }
 
-/* Supplementi */
+/* Supplements */
 .beach-supplements-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -308,7 +308,7 @@
   text-align: left;
 }
 
-/* Contatti */
+/* Contacts */
 .beach-detail__contacts-box {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -357,7 +357,7 @@
   color: var(--color-text-muted) !important;
 }
 
-/* Accordion */
+/* Accordions */
 .beach-detail__accordions {
   display: flex;
   flex-direction: column;
@@ -437,9 +437,7 @@
   align-items: center;
   gap: 1rem;
   flex-wrap: wrap;
-  background-color: var(--color-surface-alt);
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-bottom: 1px dashed var(--color-border);
   padding: 0.85rem 1.1rem;
 }
 

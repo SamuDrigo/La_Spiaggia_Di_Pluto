@@ -16,6 +16,8 @@ import Footer from "./components/Footer";
 import BibioneBeach from "./pages/BibioneBeach";
 import MonfalconeBeach from "./pages/MonfalconeBeach";
 import CerialeBeach from "./pages/CerialeBeach";
+import SavonaBeach from "./pages/SavonaBeach";
+import BembaBeach from "./pages/BembaBeach";
 
 import { BEACHES } from "./data/beaches";
 
@@ -56,7 +58,9 @@ function HomePage() {
                 description={beach.description}
                 image={beach.image}
                 href={beach.href}
-                targhet={beach.href && beach.href !== "#" ? "_blank" : undefined}
+                targhet={
+                  beach.href && beach.href !== "#" ? "_blank" : undefined
+                }
               />
             ))}
           </div>
@@ -81,6 +85,8 @@ function App() {
         <Route path="/spiagge/bibione" element={<BibioneBeach />} />
         <Route path="/spiagge/monfalcone" element={<MonfalconeBeach />} />
         <Route path="/spiagge/ceriale" element={<CerialeBeach />} />
+        <Route path="/spiagge/savona" element={<SavonaBeach />} />
+        <Route path="/spiagge/bemba" element={<BembaBeach />} />
       </Routes>
     </BrowserRouter>
   );
