@@ -34,7 +34,7 @@ export const BEACH_CONTACTS = [
     ],
     phoneDisplay: "391 727 0983",
     phoneHref: "tel:+393917270983",
-    restaurantName: "Da Pippo",
+    restaurantName: "??",
     restaurantPhoneDisplay: "327 758 0071",
     restaurantPhoneHref: "tel:+393277580071",
   },

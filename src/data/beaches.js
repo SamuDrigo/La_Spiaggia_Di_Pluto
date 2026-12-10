@@ -44,6 +44,6 @@ export const BEACHES = [
     description:
       "La nostra nuovissima spiaggia, con mare cristallino e sabbia d'orata, c'è di meglio?",
     image: beachImg,
-    href: "/spiagge/ceriale-bemba",
+    href: "/spiagge/bemba",
   },
 ];

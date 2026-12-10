@@ -11,7 +11,7 @@ export const cerialeBeachDetails = {
   subtitle: "La spiaggia pet-friendly di Ceriale, Liguria.",
   heroImage: cerialeHero,
   description: [
-    "Nasciamo nel 2018 nell’incantevole riviera ligure, più precisamente ad Albenga su una bella spiaggia di fronte all’Isola Gallinara. Nel 2024 ci siamo trasferiti a Ceriale, provincia di Savona",
+    "Nasciamo nel 2018 nell’incantevole riviera ligure, più precisamente ad Albenga su una bella spiaggia di fronte all’Isola Gallinara. Nel 2024 ci siamo trasferiti a Ceriale, provincia di Savona.",
     "Ogni postazione è organizzata per garantire tranquillità e comodità, con accesso diretto al mare dove i cani possono nuotare liberamente e, un ristorante aperto sia pranzo che a cena.",
   ],
   stats: [
@@ -122,7 +122,7 @@ export const cerialeBeachDetails = {
             rates: [{ label: "Giornaliero", value: "€ 15,00" }],
           },
           {
-            name: "Parcheggio mezza giornata (**dalle 14:00**)",
+            name: "Parcheggio mezza giornata (dalle 14:00)",
             rates: [{ label: "Giornaliero", value: "€ 6,00" }],
           }
         ],
@@ -151,12 +151,12 @@ export const cerialeBeachDetails = {
         address: "Via Pineo 63, Ceriale (SV)",
         contacts: [
           {
-            label: "Per piazzole camper",
+            label: "Piazzole per camper",
             phoneDisplay: "Tel. 393 5054378",
             phoneHref: "tel:+393935054378",
           },
           {
-            label: "Per il villino",
+            label: "Country house",
             phoneDisplay: "Tel. 340 7889219",
             phoneHref: "tel:+393407889219",
           },
